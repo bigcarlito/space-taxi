@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Farelight</title>
+<meta name="claude:search" content="Farelight is a 2D gravity and thruster cab game. You pilot a lantern-fish cab, pick up odd passengers and land them gently across ten shifts, from a sunrise coast to a black hole. It has moving daylight, neon rain, aurora, solar flares, portals, upgrades and star ratings. Arcade flying game for keyboard, gamepad or touch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Game view"></canvas>
+
+<div id="hud" hidden>
+  <div id="bank"><b id="cash">0</b><span id="goal"></span><div id="glow" role="img" aria-label="Glow streak"></div></div>
+  <div id="fare"><canvas id="face" width="112" height="112"></canvas><div><strong id="who"></strong><p id="line"></p><div class="bar tip"><i id="tip"></i></div></div><div id="dest"><canvas id="sym" width="72" height="72"></canvas><span id="where"></span></div></div>
+  <div id="shift"><b id="clock"></b><span id="count"></span><button id="pauseB" aria-label="Pause"><svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button></div>
+  <div id="ship"><label>Hull<div class="bar hull"><i id="hull"></i></div></label><label>Charge<div class="bar cell"><i id="cell"></i></div></label><div id="pips"><span id="lives"></span><span id="boosts"></span><span id="pulse">Pulse</span></div></div>
+  <div id="banner" role="status"></div>
+  <div id="touch"><div id="stick"><i></i></div><button id="tBoost">Boost</button><button id="tPulse">Pulse</button></div>
+</div>
+
+<main id="title" class="screen"><div class="hero"><h1>Farelight</h1><p>Fly a lantern-fish cab from the first light of a seaside dawn to the last stop before a black hole. Land softly. They tip for that.</p>
+  <div class="row"><button class="go" id="play">Start driving</button><button id="toMap">Route map</button><button id="toShop">Garage</button></div>
+  <div class="keys"><span><kbd>W A S D</kbd> or arrows to thrust</span><span><kbd>Space</kbd> boost</span><span><kbd>E</kbd> pulse</span><span><kbd>P</kbd> pause</span></div></div></main>
+
+<main id="map" class="screen panel" hidden><header><h2>Route map</h2><p id="purse"></p><button class="back">Back</button></header><div id="route"></div></main>
+
+<main id="shop" class="screen panel" hidden><header><h2>Garage</h2><p id="purse2"></p><button class="back">Back</button></header><div id="wares"></div></main>
+
+<main id="brief" class="screen card" hidden><div><p id="bAct"></p><h2 id="bName"></h2><p id="bText"></p><p id="bTip"></p><p id="bGoal"></p><label id="flipL"><input type="checkbox" id="flip"> <span id="flipT"></span></label><div class="row"><button class="go" id="launch">Lift off</button><button class="back">Back</button></div></div></main>
+
+<main id="pause" class="screen card" hidden><div><h2>Paused</h2><div class="opts"><button id="oSound"></button><button id="oMusic"></button><button id="oCalm"></button></div><div class="row"><button class="go" id="resume">Resume</button><button id="restart">Restart shift</button><button id="quit">Route map</button></div></div></main>
+
+<main id="done" class="screen card" hidden><div><h2 id="dHead"></h2><p id="dText"></p><div id="stars"></div><dl id="tally"></dl><div class="row"><button class="go" id="nextB"></button><button id="again">Fly it again</button><button id="dShop">Garage</button></div></div></main>
+
+<p id="fail" hidden></p>
+<script src="js/util.js"></script><script src="js/levels.js"></script><script src="js/game.js"></script><script src="js/gl.js"></script><script src="js/audio.js"></script><script src="js/art.js"></script><script src="js/main.js"></script>
+</body></html>
